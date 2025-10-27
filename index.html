@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Preview Card | Beioz Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Fraunces:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: hsl(30, 38%, 92%);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      display: flex;
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 50%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 50%;
+    }
+
+    .card-content h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: hsl(228, 12%, 48%);
+      margin-bottom: 10px;
+    }
+
+    .card-content h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: hsl(212, 21%, 14%);
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .card-content p {
+      color: hsl(228, 12%, 48%);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .price .new {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: hsl(158, 36%, 37%);
+    }
+
+    .price .old {
+      text-decoration: line-through;
+      color: hsl(228, 12%, 48%);
+      font-size: 14px;
+    }
+
+    button {
+      background-color: hsl(158, 36%, 37%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 0;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: hsl(158, 36%, 25%);
+    }
+
+    /* Message style */
+    #message {
+      margin-top: 15px;
+      color: hsl(158, 36%, 37%);
+      font-weight: 700;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        flex-direction: column;
+        width: 90%;
+      }
+
+      .card img {
+        width: 100%;
+        height: 250px;
+      }
+
+      .card-content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <img src="https://raw.githubusercontent.com/frontendmentor/product-preview-card-component-main/master/images/image-product-desktop.jpg" alt="Perfume Bottle" />
+
+    <div class="card-content">
+      <h2>Perfume</h2>
+      <h1>Gabrielle Essence Eau De Parfum</h1>
+      <p>A floral, solar and voluptuous interpretation composed by Olivier Polge, Perfumer-Creator for the House of CHANEL.</p>
+
+      <div class="price">
+        <span class="new">$149.99</span>
+        <span class="old">$169.99</span>
+      </div>
+
+      <button id="addBtn">🛒 Add to Cart</button>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script>
+    // Declare variables
+    let addButton = document.getElementById("addBtn");
+    let message = document.getElementById("message");
+    let productName = "Gabrielle Essence Eau De Parfum";
+
+    // Add event listener to the button
+    addButton.addEventListener("click", function() {
+      // Create a success message string
+      let successText = "🛍️ " + productName + " added to cart successfully!";
+      
+      // Display the message
+      message.textContent = successText;
+      message.style.display = "block";
+
+      // Optional: hide after 3 seconds
+      setTimeout(function() {
+        message.style.display = "none";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
